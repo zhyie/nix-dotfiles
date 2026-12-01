@@ -4,6 +4,8 @@
     extraGroups = [
       "gamemode"
       "lpadmin"
+      "dialout"
+      "tty"
     ];
 
     openssh.authorizedKeys.keyFiles = [
