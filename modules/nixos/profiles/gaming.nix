@@ -32,6 +32,14 @@
       enable = true;
       capSysNice = true;
     };
+
+    #: Steam
+    steam = {
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+
+      gamescopeSession.enable = true;
+    };
   };
 
   environment.systemPackages =
