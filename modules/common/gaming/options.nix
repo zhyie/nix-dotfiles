@@ -51,6 +51,10 @@ in
   };
 
   config = {
+    modules.gaming.packages.nixpkgs = lib.concatMap (
+      game: lib.optionals (game.enable && game.version == "nixpkgs") game.packages
+    ) (lib.attrValues config.modules.gaming.games);
+
     services.flatpak = {
       enable = lib.mkDefault (
         lib.any (game: game.enable && game.version == "flatpak") (
