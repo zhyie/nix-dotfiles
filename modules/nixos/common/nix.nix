@@ -32,8 +32,8 @@
         auto-optimise-store = true;
 
         #: Jobs and cores for builds.
-        max-jobs = 2;
-        cores = 4;
+        # max-jobs = 2;
+        # cores = 4;
 
         #: URLs and public keys of binary caches.
         #: Give additional rights to users such as
