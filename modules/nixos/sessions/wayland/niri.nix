@@ -37,7 +37,13 @@ in
 
   xdg.portal = lib.optionalAttrs niri {
     config.niri = {
-      default = [ "gtk" ];
+      default = [
+        "gtk"
+        "gnome"
+      ];
+
+      "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
     };
 
     # Recommended by upstream, required for screencast support

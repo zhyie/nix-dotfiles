@@ -59,11 +59,18 @@
         programs.dconf.enable = lib.mkDefault true;
         xdg.portal = {
           enable = lib.mkDefault true;
+          wlr.enable = lib.mkDefault true;
+          xdgOpenUsePortal = lib.mkDefault true;
+          config.common.default = lib.mkDefault [ "gtk" ];
 
           # Recommended by upstream, required for screencast support
           # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
           # extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+          extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.xdg-desktop-portal-wlr
+            pkgs.xdg-desktop-portal-gnome
+          ];
         };
 
         environment.systemPackages =
