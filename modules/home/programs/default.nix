@@ -5,5 +5,5 @@
   rofi = ./rofi.nix;
   yazi = ./yazi.nix;
 
-  firefox = ./firefox;
+  firefox = ./firefox.nix;
 }

@@ -10,9 +10,9 @@
     nixos.services.flatpak
     nixos.sessions.display-managers.default
     nixos.sessions.display-managers.lightdm
-    nixos.sessions.display-managers.lemurs
     nixos.sessions.display-managers.ly
     nixos.sessions.xserver.default
+    nixos.sessions.xserver.dwm
     nixos.sessions.xserver.screensaverlock
     nixos.sessions.wayland.default
     nixos.sessions.wayland.niri
@@ -59,15 +59,18 @@
         programs.dconf.enable = lib.mkDefault true;
         xdg.portal = {
           enable = lib.mkDefault true;
-
-          config.niri = {
-            default = [ "gtk" ];
-          };
+          wlr.enable = lib.mkDefault true;
+          xdgOpenUsePortal = lib.mkDefault true;
+          config.common.default = lib.mkDefault [ "gtk" ];
 
           # Recommended by upstream, required for screencast support
           # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
           # extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+          extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.xdg-desktop-portal-wlr
+            pkgs.xdg-desktop-portal-gnome
+          ];
         };
 
         environment.systemPackages =

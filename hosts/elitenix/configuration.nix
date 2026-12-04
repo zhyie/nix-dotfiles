@@ -1,23 +1,13 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = builtins.attrValues {
-    # Nano editor is installed by default.
-    inherit (pkgs)
-      wget
-      unzip
-      xclip
-      ;
-  };
-
   modules = {
-    #: Backlight
+    laptop.enable = true;
+    gaming.enable = true;
+
     backlight.keycodes = {
       increase = 233;
       decrease = 232;
     };
-
-    laptop.enable = true;
-    gaming.enable = true;
 
     graphical = {
       xserver.dwm = true;
@@ -26,51 +16,52 @@
     };
   };
 
-  suckless.tools = {
-    dwm.enable = true;
-    dmenu.enable = true;
-    st.enable = true;
-    slstatus.enable = true;
+  hardware = {
+    graphics.extraPackages = [ pkgs.vpl-gpu-rt ];
   };
 
-  services.xserver = {
-    serverFlagsSection = ''
-      Option "BlankTime" "0"
-      Option "StandbyTime" "10"
-      Option "SuspendTime" "20"
-      Option "OffTime" "30"
-    '';
+  virtualisation = {
+    waydroid = {
+      enable = true;
+      # Newer kernel versions may need
+      package = pkgs.waydroid-nftables;
+    };
   };
 
-  #: Prevents overheating on Intel CPUs
-  services.tlp = {
-    enable = true;
-    settings = {
-      #: Performance scaling
-      CPU_SCALING_GOVERNOR_ON_AC = "performance";
-      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+  programs = {
+    steam.enable = true;
+  };
 
-      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-      CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+  # Enable clipboard sharing
+  # environment.systemPackages = [ pkgs.wl-clipboard ];
 
-      CPU_MIN_PERF_ON_AC = 0;
-      CPU_MAX_PERF_ON_AC = 100;
-      CPU_MIN_PERF_ON_BAT = 0;
-      CPU_MAX_PERF_ON_BAT = 60;
+  services = {
+    #: Prevents overheating on Intel CPUs
+    tlp = {
+      enable = true;
+      settings = {
+        #: Performance scaling
+        CPU_SCALING_GOVERNOR_ON_AC = "performance";
+        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
 
-      # Laptop runs hot when on power but not on battery
-      # This tells tlp to always run in battery mode
-      TLP_DEFAULT_MODE = "BAT";
-      TLP_PERSISTENT_DEFAULT = 1;
+        CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+
+        CPU_MIN_PERF_ON_AC = 0;
+        CPU_MAX_PERF_ON_AC = 100;
+        CPU_MIN_PERF_ON_BAT = 0;
+        CPU_MAX_PERF_ON_BAT = 60;
+
+        # Laptop runs hot when on power but not on battery
+        # This tells tlp to always run in battery mode
+        TLP_DEFAULT_MODE = "BAT";
+        TLP_PERSISTENT_DEFAULT = 1;
+      };
     };
   };
 
   time.timeZone = "Asia/Manila";
   i18n.extraLocales = [ "tl_PH.UTF-8/UTF-8" ];
-  console = {
-    font = "ter-v20n";
-    packages = [ pkgs.terminus_font ];
-  };
   #######################################
   #   OFF LIMIT  SYSTEM STATE VERSION   #
   #######################################

@@ -17,7 +17,11 @@
 
   home.packages = builtins.attrValues {
     inherit (pkgs.custom) scripts;
-    inherit (pkgs) discord;
+    inherit (pkgs) discord r2modman;
+  };
+
+  programs = {
+    obs-studio.enable = true;
   };
 
   dotfiles = {
