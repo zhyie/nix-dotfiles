@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   modules = {
     laptop.enable = true;
@@ -15,6 +15,25 @@
       display.manager = "ly";
     };
   };
+
+  hardware = {
+    graphics.extraPackages = [ pkgs.vpl-gpu-rt ];
+  };
+
+  virtualisation = {
+    waydroid = {
+      enable = true;
+      # Newer kernel versions may need
+      package = pkgs.waydroid-nftables;
+    };
+  };
+
+  programs = {
+    steam.enable = true;
+  };
+
+  # Enable clipboard sharing
+  # environment.systemPackages = [ pkgs.wl-clipboard ];
 
   services = {
     #: Prevents overheating on Intel CPUs
