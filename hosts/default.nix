@@ -5,7 +5,7 @@
     platform = "nixos";
     system = "x86_64-linux";
     stateVersion = "25.11";
-    withHome = false;
+    withHome = true;
   };
 
   redroid = {
