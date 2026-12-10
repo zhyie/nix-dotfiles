@@ -5,8 +5,8 @@
     gaming.enable = true;
 
     backlight.keycodes = {
-      increase = 233;
-      decrease = 232;
+      increase = 225;
+      decrease = 224;
     };
 
     graphical = {
@@ -16,30 +16,24 @@
     };
   };
 
+  # environment.systemPackages = builtins.attrValues { inherit (pkgs) quickemu; };
+
   hardware = {
     graphics.extraPackages = [ pkgs.vpl-gpu-rt ];
-  };
-
-  virtualisation = {
-    waydroid = {
-      enable = true;
-      # Newer kernel versions may need
-      package = pkgs.waydroid-nftables;
-    };
   };
 
   programs = {
     steam.enable = true;
   };
 
-  # Enable clipboard sharing
-  # environment.systemPackages = [ pkgs.wl-clipboard ];
-
   services = {
     #: Prevents overheating on Intel CPUs
     tlp = {
       enable = true;
       settings = {
+        # USB_AUTOSUSPEND = 1;
+        USB_DENYLIST = "1ea7:0064";
+
         #: Performance scaling
         CPU_SCALING_GOVERNOR_ON_AC = "performance";
         CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
@@ -54,9 +48,17 @@
 
         # Laptop runs hot when on power but not on battery
         # This tells tlp to always run in battery mode
-        TLP_DEFAULT_MODE = "BAT";
-        TLP_PERSISTENT_DEFAULT = 1;
+        # TLP_DEFAULT_MODE = "BAT";
+        # TLP_PERSISTENT_DEFAULT = 1;
       };
+    };
+  };
+
+  virtualisation = {
+    waydroid = {
+      enable = true;
+      # Newer kernel versions may need
+      package = pkgs.waydroid-nftables;
     };
   };
 
