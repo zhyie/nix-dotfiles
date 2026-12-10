@@ -56,6 +56,8 @@
       allowRiskyCriticalPowerAction = true;
       criticalPowerAction = "Hibernate";
     };
+
+    tlp.pd.enable = true;
   };
 
   #: POWER MANAGEMENT
