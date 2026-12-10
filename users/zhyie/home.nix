@@ -17,7 +17,16 @@
 
   home.packages = builtins.attrValues {
     inherit (pkgs.custom) scripts;
-    inherit (pkgs) discord r2modman;
+    inherit (pkgs)
+      discord
+      r2modman
+      bitwarden-cli
+      keepassxc
+      localsend
+      fritzing
+      kicad
+      quickemu
+      ;
   };
 
   programs = {
