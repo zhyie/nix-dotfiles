@@ -4,7 +4,6 @@
     #: Host configuration
     ./configuration.nix
     ./hardware-configuration.nix
-    ./iso.nix
     # ./disko.nix
 
     #: Extra hardware modules
