@@ -62,6 +62,6 @@
   powerManagement = {
     enable = true;
     # Auto tuning on startup
-    powertop.enable = true;
+    # powertop.enable = true;
   };
 }
