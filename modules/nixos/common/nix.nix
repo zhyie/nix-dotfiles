@@ -81,6 +81,7 @@
       allowUnfreePredicate = _: true;
       permittedInsecurePackages = [
         "intel-media-sdk-23.2.2"
+        "ladybird-0-unstable-2026-05-04"
       ];
     };
 
