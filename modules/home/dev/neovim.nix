@@ -1,9 +1,12 @@
-{ config, pkgs, ... }:
+{ pkgs, inputs, ... }:
+let
+  inherit (pkgs.stdenv.hostPlatform) system;
+in
 {
   home.sessionVariables.VISUAL = "nvim";
 
   programs.neovim = {
-    enable = config.modules.dev.enable;
+    package = inputs.neovim-nightly.packages.${system}.default;
     defaultEditor = true;
     viAlias = true;
     # withNodeJs = true;
@@ -11,23 +14,17 @@
     withRuby = false;
     sideloadInitLua = true;
 
-    extraPackages = [
-      pkgs.lua54Packages.luacheck
-    ]
-    ++ builtins.attrValues {
+    extraPackages = builtins.attrValues {
       inherit (pkgs)
         ripgrep
         fzf
+        fd
         xclip
         gitMinimal
         tree-sitter
         ;
     };
 
-    plugins = [
-      (pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
-        p.nix
-      ]))
-    ];
+    plugins = [ pkgs.vimPlugins.nvim-treesitter.withAllGrammars ];
   };
 }
