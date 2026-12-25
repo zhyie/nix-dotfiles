@@ -1,12 +1,15 @@
-{ modulesPath, ... }:
+{ modulesPath, pkgs, ... }:
 {
   imports = [
     #: ISO Image
-    (modulesPath + "/installer/cd-dvd/iso-image.nix")
+    # (modulesPath + "/installer/cd-dvd/iso-image.nix")
+    (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
   ];
 
-  isoImage = {
-    makeEfiBootable = true;
-    makeUsbBootable = true;
-  };
+  environment.systemPackages = [ pkgs.neovim ];
+
+  # isoImage = {
+  #   makeEfiBootable = true;
+  #   makeUsbBootable = true;
+  # };
 }
