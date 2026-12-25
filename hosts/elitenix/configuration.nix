@@ -16,8 +16,6 @@
     };
   };
 
-  # environment.systemPackages = builtins.attrValues { inherit (pkgs) quickemu; };
-
   hardware = {
     graphics.extraPackages = [ pkgs.vpl-gpu-rt ];
   };
@@ -27,6 +25,21 @@
   };
 
   services = {
+    ollama = {
+      enable = true;
+      listenAddress = "127.0.0.1:11434";
+      loadModels = [ "qwen3.5:4b" ];
+    };
+
+    open-webui = {
+      enable = true;
+      port = 8080;
+      environment = {
+        OLLAMA_BASE_URL = "http://127.0.0.1:11434";
+        WEBUI_AUTH = "True";
+      };
+    };
+
     #: Prevents overheating on Intel CPUs
     tlp = {
       enable = true;
