@@ -14,7 +14,5 @@
     nixos.profiles.laptop
     nixos.profiles.graphical
     nixos.profiles.gaming
-    nixos.themes.console
-    nixos.themes.nmtui
   ];
 }
