@@ -47,14 +47,4 @@ in
       };
     };
   };
-
-  #: CONFIG ------------------------------
-  # config = {
-  #   variables = {
-  #     git = {
-  #       user = lib.mkDefault config.variables.user.name;
-  #       email = lib.mkDefault config.variables.user.email;
-  #     };
-  #   };
-  # };
 }
