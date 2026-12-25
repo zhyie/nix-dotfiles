@@ -18,19 +18,30 @@
   home.packages = builtins.attrValues {
     inherit (pkgs.custom) scripts;
     inherit (pkgs)
-      discord
       r2modman
-      bitwarden-cli
-      keepassxc
       localsend
       fritzing
-      kicad
+      # kicad-small
       quickemu
+      ladybird
       ;
   };
 
   programs = {
+    keepassxc = {
+      enable = true;
+    };
+    rbw = {
+      enable = true;
+      # settings = "";
+    };
     obs-studio.enable = true;
+    discord = {
+      enable = true;
+      settings = {
+        SKIP_HOST_UPDATE = true;
+      };
+    };
   };
 
   dotfiles = {
