@@ -1,4 +1,5 @@
 {
-  default = ./wayland.nix;
-  niri = ./niri.nix;
+  imports = [
+    ./niri.nix
+  ];
 }

@@ -1,19 +1,19 @@
-rec {
-  #: Audio
-  pipewire = ./pipewire.nix;
+{
+  imports = [
+    #: Audio
+    ./pipewire.nix
 
-  #: Bluetooth
-  bluetooth = ./bluetooth.nix;
+    #: Bluetooth
+    ./bluetooth.nix
 
-  #: Backlight
-  backlight = import ./backlight;
-  inherit (backlight) brightnessctl light;
+    #: Backlight
+    ./brightnessctl.nix
 
-  #: Input
-  input = import ./input;
-  inherit (input) mouse touchpad trackpoint;
+    #: Input
+    ./input
 
-  #: Printing and Scanner
-  printing = ./printing.nix;
-  sane = ./sane.nix;
+    #: Printing and Scanner
+    ./printing.nix
+    ./sane.nix
+  ];
 }

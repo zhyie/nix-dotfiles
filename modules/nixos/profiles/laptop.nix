@@ -1,19 +1,5 @@
+{ config, lib, ... }:
 {
-  config,
-  lib,
-  nixos,
-  ...
-}:
-{
-  imports = [
-    nixos.hardware.brightnessctl
-    nixos.hardware.bluetooth
-    nixos.hardware.pipewire
-    nixos.hardware.touchpad
-    nixos.hardware.mouse
-    nixos.services.avahi
-  ];
-
   modules = {
     laptop.enable = true;
     backlight.enable = true;

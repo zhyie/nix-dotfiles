@@ -1,5 +1,7 @@
 {
-  avahi = ./avahi.nix;
-  dnscrypt = ./dnscrypt.nix;
-  flatpak = ./flatpak.nix;
+  imports = [
+    ./avahi.nix
+    ./dnscrypt.nix
+    ./flatpak.nix
+  ];
 }

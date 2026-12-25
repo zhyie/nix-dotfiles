@@ -1,9 +1,9 @@
-{ ... }:
+{ config, lib, ... }:
 
 let
   hasIPv6Internet = true;
   StateDirectory = "dnscrypt-proxy";
-
+  dnscrypt = config.services.dnscrypt-proxy;
 in
 {
   services.dnscrypt-proxy = {
@@ -36,5 +36,7 @@ in
     };
   };
 
-  systemd.services.dnscrypt-proxy.serviceConfig.StateDirectory = StateDirectory;
+  systemd.services.dnscrypt-proxy.serviceConfig = {
+    StateDirectory = lib.optionalString dnscrypt.enable StateDirectory;
+  };
 }

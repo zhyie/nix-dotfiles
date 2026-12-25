@@ -2,12 +2,9 @@
   config,
   lib,
   pkgs,
-  nixos,
   ...
 }:
 {
-  imports = [ nixos.services.flatpak ];
-
   #: Hardware accelerated graphics drivers
   hardware.graphics = {
     enable = true;

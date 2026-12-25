@@ -1,5 +1,7 @@
 {
-  mouse = ./mouse.nix;
-  touchpad = ./touchpad.nix;
-  trackpoint = ./trackpoint.nix;
+  imports = [
+    ./mouse.nix
+    ./touchpad.nix
+    ./trackpoint.nix
+  ];
 }

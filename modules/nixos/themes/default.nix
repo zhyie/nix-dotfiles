@@ -1,4 +1,6 @@
 {
-  console = ./console.nix;
-  nmtui = ./nmtui.nix;
+  imports = [
+    ./console.nix
+    ./nmtui.nix
+  ];
 }

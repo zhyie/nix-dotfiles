@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ hostConfig, ... }:
 {
   services.openssh = {
     ports = [ 8022 ];
@@ -6,7 +6,7 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = builtins.attrNames (import "${inputs.self}/users");
+      AllowUsers = hostConfig.users;
     };
   };
 }

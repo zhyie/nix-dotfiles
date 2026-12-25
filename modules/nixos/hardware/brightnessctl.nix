@@ -80,14 +80,10 @@
           cmd = lib.getExe cfg.package;
           step = toString cfg.step;
           minimum = toString cfg.minimum;
-
-          flagMin = cfg.flags.minimum;
-          flagInc = cfg.flags.increase;
-          flagDec = cfg.flags.decrease;
         in
         {
-          increase = "${cmd} ${flagInc} ${step}%+";
-          decrease = "${cmd} ${flagMin} ${minimum} && ${cmd} ${flagDec} ${step}%-";
+          increase = "${cmd} set ${step}%+";
+          decrease = "${cmd} --min-value ${minimum} && ${cmd} set ${step}%-";
         };
 
       #: Keybinds of function keys for

@@ -2,21 +2,23 @@
   lib,
   inputs,
   nixos,
-  hostConfig,
+  # hostConfig,
   ...
 }:
 
-let
-  inherit (lib) elem optionals;
-in
+# let
+#   inherit (lib) elem optionals;
+# in
 {
   imports = [
     nixos.common
-    nixos.security.sops
-    nixos.security.ssh
-    nixos.security.fail2ban
+    nixos.hardware
+    nixos.security
+    nixos.services
+    nixos.sessions
+    nixos.themes
   ]
-  ++ optionals (elem "zhyie" hostConfig.users) [ nixos.security.sudo ]
+  # ++ optionals (elem "zhyie" hostConfig.users) [ nixos.security.sudo ]
   #
   ;
 

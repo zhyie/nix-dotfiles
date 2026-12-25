@@ -1,6 +1,8 @@
 {
-  display-managers = import ./display-managers;
+  imports = [
+    ./display-managers
 
-  wayland = import ./wayland;
-  xserver = import ./xserver;
+    ./wayland
+    ./xserver
+  ];
 }

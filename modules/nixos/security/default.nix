@@ -1,7 +1,8 @@
 {
-  sudo = ./sudo.nix;
-  sops = ./sops.nix;
-
-  ssh = ./ssh.nix;
-  fail2ban = ./fail2ban.nix;
+  imports = [
+    ./sudo.nix
+    ./sops.nix
+    ./ssh.nix
+    ./fail2ban.nix
+  ];
 }

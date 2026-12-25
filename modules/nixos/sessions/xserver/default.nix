@@ -1,6 +1,7 @@
 {
-  default = ./xserver.nix;
-  screensaverlock = ./screensaverlock.nix;
-
-  dwm = ./dwm.nix;
+  imports = [
+    ./xserver.nix
+    ./screensaverlock.nix
+    ./dwm.nix
+  ];
 }

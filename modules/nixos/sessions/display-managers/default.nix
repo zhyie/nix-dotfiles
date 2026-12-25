@@ -1,6 +1,8 @@
 {
-  default = ./display-managers.nix;
+  imports = [
+    ./display-managers.nix
 
-  lightdm = ./lightdm.nix;
-  ly = ./ly.nix;
+    ./lightdm.nix
+    ./ly.nix
+  ];
 }
